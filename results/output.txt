@@ -1,0 +1,33 @@
+# before: symfony/type-info 7.4.23
+symfony/type-info v7.4.23
+(T is string ? int : float)                                                                => Symfony\Component\TypeInfo\Exception\UnsupportedException: Cannot resolve "(T is string ? int : float)".
+($foo is not string ? int : float)                                                         => Symfony\Component\TypeInfo\Exception\UnsupportedException: Cannot resolve "($foo is not string ? int : float)".
+($foo is null ? null : string)                                                             => Symfony\Component\TypeInfo\Exception\UnsupportedException: Cannot resolve "($foo is null ? null : string)".
+($foo is null ? int : int)                                                                 => Symfony\Component\TypeInfo\Exception\UnsupportedException: Cannot resolve "($foo is null ? int : int)".
+($foo is null ? mixed : int)                                                               => Symfony\Component\TypeInfo\Exception\UnsupportedException: Cannot resolve "($foo is null ? mixed : int)".
+($deep is true ? ($flatten is true ? int : float) : string)                                => Symfony\Component\TypeInfo\Exception\UnsupportedException: Cannot resolve "($deep is true ? ($flatten is true ? int : float) : string)".
+($fqcn is null ? array<class-string<Stringable>, list<Stringable>> : list<Stringable>)     => Symfony\Component\TypeInfo\Exception\UnsupportedException: Cannot resolve "($fqcn is null ? array<class-string<Stringable>, list<Stringable>> : list<Stringable>)".
+Symfony\Component\HttpFoundation\ResponseHeaderBag::getCookies()                           => Symfony\Component\TypeInfo\Exception\UnsupportedException: Cannot resolve "($format is self::COOKIES_ARRAY ? array<array<array<Cookie>>> : list<Cookie>)".
+Symfony\Component\Form\FormInterface::getErrors()                                          => Symfony\Component\TypeInfo\Exception\UnsupportedException: Cannot resolve "($deep is true ? ($flatten is true ? FormErrorIterator<FormError> : FormErrorIterator<(FormError | FormErrorIterator)>) : FormErrorIterator<FormError>)".
+
+symfony/type-info v7.4.23, symfony/property-info v7.4.23
+PhpStanExtractor::getType(Invoice, lines)      => null
+ReflectionExtractor::getType(Invoice, lines)   => array
+PropertyInfoExtractor chain getType            => array
+
+# after: symfony/type-info 7.4.24
+symfony/type-info v7.4.24
+(T is string ? int : float)                                                                => float|int
+($foo is not string ? int : float)                                                         => float|int
+($foo is null ? null : string)                                                             => null|string
+($foo is null ? int : int)                                                                 => int
+($foo is null ? mixed : int)                                                               => mixed
+($deep is true ? ($flatten is true ? int : float) : string)                                => float|int|string
+($fqcn is null ? array<class-string<Stringable>, list<Stringable>> : list<Stringable>)     => array<string, list<Stringable>>|list<Stringable>
+Symfony\Component\HttpFoundation\ResponseHeaderBag::getCookies()                           => array<int|string, array<int|string, array<int|string, Symfony\Component\HttpFoundation\Cookie>>>|list<Symfony\Component\HttpFoundation\Cookie>
+Symfony\Component\Form\FormInterface::getErrors()                                          => Symfony\Component\Form\FormErrorIterator<int|string, Symfony\Component\Form\FormError>|Symfony\Component\Form\FormErrorIterator<int|string, Symfony\Component\Form\FormError|Symfony\Component\Form\FormErrorIterator>
+
+symfony/type-info v7.4.24, symfony/property-info v7.4.24
+PhpStanExtractor::getType(Invoice, lines)      => array<string, list<InvoiceLine>>|list<InvoiceLine>
+ReflectionExtractor::getType(Invoice, lines)   => array
+PropertyInfoExtractor chain getType            => array<string, list<InvoiceLine>>|list<InvoiceLine>
